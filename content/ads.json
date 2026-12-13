@@ -19,7 +19,7 @@
         "sidebar",
         "home"
       ],
-      "enabled": true,
+      "enabled": false,
       "start": "2026-11-11",
       "end": "2026-11-20"
     },
