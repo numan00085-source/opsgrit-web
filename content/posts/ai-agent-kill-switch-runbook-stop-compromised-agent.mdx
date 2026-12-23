@@ -1,0 +1,194 @@
+---
+title: "AI Agent Kill Switch: A Runbook to Stop a Misbehaving Agent in Under an Hour"
+seoTitle: "AI Agent Kill Switch Runbook: Stop It in an Hour"
+metaDescription: "An RSA survey found 78.6% of organizations need an hour or more to cut off a compromised AI agent. Use this runbook, access map and drill to do it faster."
+slug: "ai-agent-kill-switch-runbook-stop-compromised-agent"
+category: "AI Automation"
+excerpt: "Turning off an AI agent is rarely one switch. Its schedule, tokens, webhooks and queued actions can all outlive the pause button. This runbook shows how to map every off switch in advance, who may pull them, what to do in the first 60 minutes and how to run a drill that proves it works."
+date: "2026-12-23"
+author: "Sam"
+coverImage: "/images/ai-agent-kill-switch-runbook-stop-compromised-agent-cover.webp"
+featured: false
+shortAnswer: "A working kill switch has five layers: pause the agent, stop its triggers, revoke its credentials, block its access in the systems it touches, and clear queued actions. Write down where each one lives and who can use it, let the business owner stop an agent without permission, and rehearse every quarter with a stopwatch. Restarting should need more approval than stopping."
+faq:
+  - q: "What is an AI agent kill switch?"
+    a: "It is a prepared way to stop an agent from acting, including its triggers, credentials and queued work, not just its chat window. In most companies it is a short procedure across several systems, not a single button."
+  - q: "Is pausing the agent enough?"
+    a: "Often not. A paused agent may still hold valid tokens, have actions waiting in another system, or be restarted by a schedule. Pause first because it is fast, then work through the other layers."
+  - q: "Who should be allowed to stop an agent?"
+    a: "The person accountable for its work, at least one backup and whoever is on call. They should be able to stop it without asking first. A short unnecessary outage is nearly always cheaper than waiting for approval."
+  - q: "How often should we test it?"
+    a: "Quarterly for agents that touch money, customer data or access, and after any change to their permissions. Time it, because an untested plan tells you what should happen, not what does."
+  - q: "What should we do before switching the agent back on?"
+    a: "Find the cause, confirm what it changed, issue new credentials, reduce its permissions to what the task needs and have someone other than the builder approve the restart."
+---
+
+It is 4:40 on a Friday. An agent that updates customer records has started writing the wrong billing address into every account it touches, about one every six seconds. You open the tool and press pause.
+
+Did that stop it? Are you sure?
+
+In December, RSA published a survey of 2,551 IT, security, AI, identity and compliance leaders in nine countries. In it, 78.6 percent said their organization needs an hour or more to revoke a compromised agent's access, or cannot do it at all. Only 21.4 percent could do it in under an hour. Coverage of the survey says respondents came from organizations with at least 2,500 employees, and RSA sells identity security, so read the figures as a vendor's survey of large companies. Smaller teams have fewer systems, but also fewer people who know where the switches are.
+
+At one bad write every six seconds, an hour is 600 records. This runbook is about shrinking that number.
+
+## Why the pause button is not a kill switch
+
+An agent is a bundle of parts that live in different places. Stopping one leaves the others running.
+
+| Layer | What it is | What happens if you miss it |
+| --- | --- | --- |
+| 1. The agent | The process that plans and calls tools | Nothing else you do matters while it is still acting |
+| 2. Triggers | Schedules, webhooks, inbox rules, other agents | It wakes up again at the top of the hour |
+| 3. Credentials | API keys, OAuth grants, service accounts | Anyone holding the token can still act as the agent |
+| 4. Downstream access | Its role in the CRM, bank portal, file store | Stolen or cached access still works |
+| 5. Work in flight | Queued emails, scheduled payments, draft changes | The damage arrives after you think it is over |
+
+Layer 5 is the one people forget. An agent that scheduled 200 emails for Monday morning does not need to be running on Monday for them to go out.
+
+## Build the off-switch map before you need it
+
+For each agent, fill in one card. It should fit on a screen and live somewhere you can open when your main tools are down.
+
+> **Agent:** Customer record updater
+> **Job:** Corrects addresses from support tickets
+> **Accountable owner:** Dana R. **Backup:** Luis M.
+> **Pause:** Workflow tool, Agents, toggle at top right
+> **Triggers:** Webhook from help desk; nightly schedule at 1:00 a.m.
+> **Credentials:** Service account svc-agent-crm; key in the vault under "crm-agent"
+> **Downstream:** CRM role "Agent Editor"; help desk API app
+> **Queues to check:** CRM bulk jobs; outgoing email drafts
+> **How to see what it did:** CRM audit log, filter by service account
+> **Manual fallback:** Support team edits addresses by hand, about 25 a day
+
+The names are invented. The last line earns its place, because people hesitate to stop an agent when they do not know how the work gets done without it.
+
+**A test for the card:** give it to a colleague who has never seen the agent. If they can find all five layers in ten minutes without messaging you, it is good enough.
+
+If several agents share one service account, stop here and fix that first. Revoking a shared credential takes down everything that uses it, which is exactly why nobody will dare to do it at 4:40 on a Friday. Our [agent onboarding SOP](/blog/ai-agent-onboarding-offboarding-sop-identity-owner-sponsor) covers giving each one its own identity.
+
+## Decide who can pull it
+
+Write one sentence and get it agreed now, while nobody is stressed:
+
+> The accountable owner, the backup and the on-call lead may stop any agent at once, without approval, if they believe it is causing harm. Nobody will be criticized for a stop that turns out to be unnecessary.
+
+Then make stopping and starting unequal on purpose. Microsoft's identity platform for agents works this way: a sponsor, who is accountable for the agent, can disable it but cannot re-enable it. That takes an owner or an administrator. It is a good pattern to copy even if you use nothing from Microsoft.
+
+## The first 60 minutes
+
+### Minutes 0 to 5: stop
+
+1. Pause the agent.
+2. Disable its triggers.
+3. Say so in one channel: "Stopped the record updater at 4:43. Investigating. Do not restart."
+
+Do not diagnose yet. You will want to look at the logs. Resist for five minutes.
+
+### Minutes 5 to 15: cut access
+
+4. Revoke or rotate the credentials.
+5. Remove or suspend the agent's role in each downstream system.
+6. Confirm it. Try the old key and watch it fail. Some platforms keep existing sessions or tokens alive for a while after revocation, so a changed setting is not proof.
+
+### Minutes 15 to 30: catch what is in flight
+
+7. Check every queue on the card. Cancel scheduled sends, payments and bulk jobs.
+8. If money moved, call the bank or processor now. Recall windows are short.
+9. Export the logs before retention settings or a cleanup job removes them.
+
+### Minutes 30 to 60: size it
+
+10. Answer four questions in writing: when did it start, what did it touch, what did it change, and who outside the company can see the effect?
+11. Decide whether this is a mistake or an attack. Unexpected instructions in the content it read, unusual destinations or access outside its job all point toward an attack, and that brings in security and possibly legal.
+12. Switch to the manual fallback and tell the affected team how long to plan for.
+
+Steps 4 to 9 mirror the direction of recent US government guidance. In October 2026, NIST, CISA and the NSA published voluntary practices for incidents where AI systems do not act as intended. They are written for frontier AI developers, but the response steps SecurityWeek describes apply to anyone: isolate affected systems, revoke credentials, work out the blast radius and look for causes beyond the specific flaw that was exploited.
+
+## Which agents need this first
+
+You will not write 40 cards this week. Sort by two questions: can it change something outside its own tool, and can that change be undone?
+
+| | Easy to undo | Hard to undo |
+| --- | --- | --- |
+| **Reads only** | No card needed yet | Card if it can see sensitive data |
+| **Writes internally** | Short card | Full card, quarterly drill |
+| **Acts externally** (email, payments, access) | Full card | Full card, human approval, drill now |
+
+For anything in the bottom right, a kill switch is your second line of defense. The first is that a person approves each action, which our guide to [human-in-the-loop approvals](/blog/human-in-the-loop-ai-approvals) explains.
+
+## Make it stop itself
+
+The fastest response is one that does not wait for somebody to notice. Four automatic brakes are within reach of most teams:
+
+- **A rate limit.** If the agent normally edits 25 records a day, stop it at 60.
+- **A spend limit.** Set a hard cap, not only an alert. See [AI workflow cost control](/blog/ai-workflow-cost-budget-control).
+- **An error limit.** Three failed calls in a row means pause and tell someone, not retry forever.
+- **An expiry date.** Credentials that end after 90 days force a review and clean up abandoned agents.
+
+Set these in the systems around the agent, not in its instructions. A prompt that says "never edit more than 60 records" is a request to the very thing that is misbehaving.
+
+In the Friday example, a limit of 60 records at one every six seconds trips after six minutes, with nobody watching.
+
+## Run the drill
+
+Pick a real agent in a test environment, or a low-risk one in production at a quiet hour. Tell the owner the week, not the time.
+
+1. Start the clock and hand the card to the backup, not the owner.
+2. Stop the clock when they have shown that an old credential fails.
+3. Write down each step where they had to search, ask or wait.
+4. Fix the slowest step. Only that one.
+5. Repeat next quarter.
+
+| Drill result | What it usually means |
+| --- | --- |
+| Under 15 minutes | Card is current, access is in place |
+| 15 to 60 minutes | One missing permission or an outdated link |
+| Over an hour | Shared credentials, or nobody but the builder has access |
+| Could not finish | Treat as a finding and restrict the agent until fixed |
+
+These bands are our own rule of thumb, not a standard.
+
+RSA's numbers hint at why practice matters. Organizations that needed more than a week to revoke access reported an agent incident 70 percent of the time, against 22 percent for those that could do it within an hour. That is a correlation in a survey. It does not prove that speed prevents incidents, though both tend to come from knowing what you run.
+
+## Before you switch it back on
+
+Use a gate. All six must be true.
+
+- [ ] The cause is written down in one paragraph a non-engineer can follow.
+- [ ] Everything it changed has been reviewed, and wrong changes corrected.
+- [ ] New credentials are issued and the old ones confirmed dead.
+- [ ] Permissions are cut to what the task needs.
+- [ ] A limit or approval exists that would have caught this earlier.
+- [ ] Someone other than the builder has approved the restart.
+
+Restart with a small batch, watch the first 20 actions yourself, and then let it run.
+
+<ToolCard href="/tools/raci-generator" title="RACI matrix generator">Assign who stops, who investigates, who tells customers and who approves the restart, and catch any step with no owner.</ToolCard>
+
+## Key takeaways
+
+- Stopping an agent means five layers: the agent, its triggers, its credentials, its downstream access and its queued work.
+- Write a one-screen card per agent and test it by giving it to someone who has never seen the agent.
+- Let accountable people stop an agent without approval, and make restarting harder than stopping.
+- Prove revocation by trying the old credential.
+- Put rate, spend, error and expiry limits outside the agent so it can be stopped with nobody watching.
+- Drill quarterly with a stopwatch and fix the slowest step.
+
+## Sources and further reading
+
+Checked on December 23, 2026. Written by Sam at OpsGrit with AI assistance and an automated editorial review. If you spot something wrong, [tell us](/contact).
+
+- [RSA: Nearly 80% of organizations need more than an hour to stop a compromised agent](https://www.rsa.com/news/press-releases/nearly-80-of-organizations-need-more-than-an-hour-to-stop-a-compromised-agent/). Survey sample and headline figures. RSA sells identity security products.
+- [RSA blog: Every AI agent needs an owner](https://www.rsa.com/resources/blog/zero-trust/ai-agent-security-risks-2027-rsa-id-iq-report/). Time-to-revoke breakdown and recommendations.
+- [SecurityWeek: US agencies detail incident response practices for rogue AI agents](https://www.securityweek.com/us-agencies-detail-incident-response-practices-for-rogue-ai-agents/amp/). Summary of the October 2026 NIST, CISA and NSA paper.
+- [Microsoft Learn: Owners, sponsors and managers in Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers). Who can disable and re-enable an agent identity.
+- [NIST SP 800-61 Revision 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final). General incident response recommendations.
+
+The card, timeline, drill bands and restart gate are OpsGrit's own starting points. Adapt them with your security team.
+
+## Related guides
+
+- [AI Agent Onboarding and Offboarding SOP](/blog/ai-agent-onboarding-offboarding-sop-identity-owner-sponsor)
+- [Operational Incident Response Runbook](/blog/operational-incident-response-runbook)
+- [AI Agent Connector Access Review](/blog/ai-agent-connector-access-review-oauth-scopes-owners)
+- [Automation Monitoring and Alerting](/blog/automation-monitoring-alerting-operations-teams)

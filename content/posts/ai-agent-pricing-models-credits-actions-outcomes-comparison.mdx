@@ -1,0 +1,164 @@
+---
+title: "AI Agent Pricing Explained: What 1,000 Tasks Cost by Action, Conversation, Credit and Outcome"
+seoTitle: "AI Agent Pricing Explained: Cost per 1,000 Tasks"
+metaDescription: "Credits, actions, conversations or outcomes? See the same 1,000 tasks priced four ways, learn which number to compare, and use a free AI agent cost calculator."
+slug: "ai-agent-pricing-models-credits-actions-outcomes-comparison"
+category: "AI Automation"
+excerpt: "AI agent vendors bill in units that do not compare: credits, actions, conversations, outcomes. We price the same 1,000 tasks under four published list prices, show why cost per finished task is the only fair number, and list the clauses that decide your real bill."
+date: "2026-12-23"
+author: "Sam"
+coverImage: "/images/ai-agent-pricing-models-credits-actions-outcomes-comparison-cover.webp"
+featured: true
+shortAnswer: "Convert every quote to cost per successfully finished task. In our worked example, 1,000 tasks with six steps each and a 60 percent success rate cost about $400 on Copilot Studio credit packs, $600 on Salesforce Flex Credits, $594 on a $0.99 outcome price and $2,000 at $2 per conversation. Change the steps or the success rate and the ranking changes, so run your own numbers."
+faq:
+  - q: "How are AI agents priced?"
+    a: "The common models are per user seat, per action or credit, per conversation, per successful outcome, and raw tokens if you build your own. Many vendors combine a platform fee with one of these."
+  - q: "How much does a Salesforce Agentforce action cost?"
+    a: "Salesforce lists Flex Credits at $500 per 100,000, and a standard action uses 20 credits, which works out to $0.10. It also lists $2 per conversation. Check the current price page and your own contract."
+  - q: "How much is a Microsoft Copilot Credit?"
+    a: "Published comparisons put a prepaid pack at $200 for 25,000 credits, or $0.008 each when fully used, and pay-as-you-go at $0.01. Microsoft's documentation lists 2 credits for a generative answer and 5 for an agent action."
+  - q: "Is outcome-based pricing cheaper?"
+    a: "Only at some success rates. It protects you when the agent fails often, and costs more than usage pricing when the agent is efficient and usually succeeds. The definition of an outcome matters as much as the price."
+  - q: "What is the biggest hidden cost?"
+    a: "Usually people. Reviewing outputs, handling the tasks the agent hands back and maintaining the setup can exceed the vendor bill, especially in the first months."
+---
+
+Ask three vendors what their AI agent costs and you may hear "ten cents an action", "two dollars a conversation" and "99 cents, only if it works". All three can be true, and you still cannot tell which is cheapest.
+
+The units are the problem. An action is a step. A conversation is a session. An outcome is a result. Comparing them directly is like comparing a taxi by the mile, a bus by the ride and a courier by the delivered parcel. You have to pick one trip and price it three ways.
+
+So that is what this guide does. One job, 1,000 times, under four published list prices, with every step of the math shown. Then you can swap in your own numbers using the [AI agent cost calculator](/tools/agent-cost-calculator).
+
+## The units, in one table
+
+| Model | You pay for | Who carries the risk of failure | Published example |
+| --- | --- | --- | --- |
+| Per seat | Each user, used or not | You | Microsoft 365 Copilot at $30 per user a month |
+| Per action or credit | Each step the agent takes | You | Salesforce Flex Credits, $0.10 per standard action |
+| Per conversation | Each session, however long | You | Salesforce, $2 per conversation |
+| Per outcome | Each result that meets a definition | Vendor, mostly | Intercom Fin at $0.99 per outcome |
+| Tokens | Text in and out of the model | You, plus the engineering | Varies by model |
+
+Prices are list prices reported in sources checked on December 23, 2026. Negotiated rates differ, and list prices change often in this market.
+
+The column to look at is the third. Pricing is really a decision about who pays when the agent does not finish the job.
+
+## The same 1,000 tasks, four ways
+
+**The job.** A customer asks where an order is and wants the address changed. The agent identifies the customer, finds the order, checks its status, checks whether a change is allowed, updates the address and writes a reply. Six steps.
+
+**The assumptions.** These are invented for illustration: 1,000 tasks a month, six billable actions each, one generated reply, and a 60 percent success rate. The other 40 percent go to a person.
+
+### Salesforce Flex Credits
+
+Six actions at 20 credits is 120 credits per task. At $500 per 100,000 credits, a credit costs $0.005, so a task costs $0.60. For 1,000 tasks, that is **$600**.
+
+### Salesforce per conversation
+
+One conversation per task at $2 is **$2,000**.
+
+### Microsoft Copilot Studio credits
+
+Microsoft's billing table lists 5 credits per agent action and 2 per generative answer. Six actions and one reply is 32 credits per task, or 32,000 credits. Packs hold 25,000, so you need two at $200 each: **$400**, with 18,000 credits unused. On pay-as-you-go at $0.01 a credit, the same work is $320.
+
+That gap between $400 and $320 is a small lesson in itself. A pack is only cheap when you use it up.
+
+### Outcome price
+
+At $0.99 per successful outcome, 600 successes cost **$594**, and the 400 failures cost nothing in vendor fees.
+
+### Now divide by what you got
+
+| Model | Bill for 1,000 tasks | Finished tasks | Cost per finished task |
+| --- | --- | --- | --- |
+| Copilot Studio, two packs | $400 | 600 | $0.67 |
+| Outcome at $0.99 | $594 | 600 | $0.99 |
+| Flex Credits | $600 | 600 | $1.00 |
+| Per conversation at $2 | $2,000 | 600 | $3.33 |
+
+This is not a ranking of products. The agents differ in quality, the steps are counted differently on each platform, and the success rate would not be identical. It ranks four ways of billing on one set of assumptions.
+
+## Change one number and the winner changes
+
+**If the agent uses 20 steps**, Flex Credits reach $2.00 per task, the same as a conversation. Above 20 steps, paying per conversation is the better deal. Long, messy jobs favor flat prices.
+
+**If success drops to 30 percent**, usage pricing doubles per finished task, from $1.00 to $2.00 for Flex Credits. The outcome price stays at $0.99. Uncertain jobs favor paying for results.
+
+**If success rises to 90 percent**, Flex Credits fall to $0.67 per finished task while the outcome price stays at $0.99. Reliable jobs favor usage.
+
+That gives you a rule you can remember: **pay per outcome while you are learning, and per action once the agent is good.**
+
+## The cost nobody quotes
+
+Now add people, because the 400 unfinished tasks did not vanish. Suppose a person takes 8 minutes to handle each one at a loaded cost of $32 an hour.
+
+- 400 tasks at 8 minutes is about 53 hours.
+- At $32 an hour, that is roughly $1,707.
+
+Every option above carries that same cost, and it is larger than three of the four vendor bills. Raising success from 60 to 70 percent would save about 13 hours, or $427 a month. That is more than you could save by switching from Flex Credits to Copilot packs.
+
+In other words, when success rates are low, stop negotiating the price and fix the agent. Clean the knowledge base, narrow the job, and measure with a [fixed test set](/blog/evaluate-ai-workflow-test-set-accuracy).
+
+There is also a cost to reviewing the successes. If someone checks a sample of finished tasks, count those minutes. And count the setup: connectors, prompts, permissions and the hours to maintain them.
+
+## Eight questions that decide your real bill
+
+1. **What exactly counts as one unit?** Does a retry count? Does a failed action? Does looking something up count as an action?
+2. **Who decides an outcome happened?** If the customer stops replying, is that a resolution? Ask how a reopened case is treated.
+3. **Do some features burn faster?** Microsoft's table charges 10 credits for grounding a message in company data, and reasoning models add a second meter based on tokens.
+4. **What happens when credits run out?** Microsoft documents that enforcement starts at 125 percent of prepaid capacity, and agents then stop responding, even mid-conversation, unless you have set up pay-as-you-go. Decide in advance whether you prefer a surprise bill or a surprise outage.
+5. **Do unused credits expire?** Monthly packs that reset punish seasonal businesses.
+6. **What else must we buy?** Base licenses, data storage and support tiers often sit under the agent price.
+7. **Can we set a hard cap per agent?** An alert is not a cap.
+8. **What is the price at renewal?** Ask for a written ceiling.
+
+If a vendor cannot answer the first two in writing, you do not have a price yet.
+
+## A budget method that survives contact with reality
+
+**Week 1: count steps.** Run 50 real tasks in a trial and record actual actions or credits per task. Vendor examples are clean. Your customers are not. Note the average and the worst case.
+
+**Week 2: measure success.** Have a person mark each task as finished, partly finished or wrong. Partly finished counts as unfinished.
+
+**Week 3: compute.** Use this formula for each quote:
+
+> Cost per finished task = (vendor bill + human time on unfinished tasks + review time + maintenance) divided by finished tasks
+
+**Week 4: set limits.** Budget for the worst-case step count, not the average. Cap each agent at about 1.5 times its expected monthly spend, and alert at half and at 80 percent. Those multiples are our suggestion, so adjust them to your tolerance.
+
+Compare the result with what the job costs by hand today. If people finish it for $4.27, which is 8 minutes at $32 an hour, an agent at $1.00 plus the human time on failures may be a clear win or a modest one. Do the sum before the demo impresses you.
+
+<ToolCard href="/tools/agent-cost-calculator" title="AI agent cost calculator">Enter your tasks, steps, success rate and four price quotes. See the monthly bill and the cost per finished task side by side.</ToolCard>
+
+## When each model fits
+
+- **Per seat** suits internal assistants that many people use daily. It wastes money when half the seats sit idle.
+- **Per action** suits short, predictable jobs with high success. It gets risky when an agent can loop.
+- **Per conversation** suits long or varied sessions where you want a flat number.
+- **Per outcome** suits customer support and other jobs with a clear finish line, and new projects where you do not trust the success rate yet.
+- **Tokens** suit teams with developers and high volume. The model may look cheap, but hosting, monitoring and repairs become your job.
+
+## Key takeaways
+
+- Never compare units. Compare cost per finished task.
+- Steps per task and success rate move your bill more than small differences in list price.
+- Per conversation beats $0.10 actions only above 20 steps. Outcome pricing protects you when success is low.
+- The human time spent on unfinished tasks is often the largest cost, so improving success can be worth more than a discount.
+- Get the definition of an action, an outcome and an overage in writing before you sign.
+
+## Sources and further reading
+
+Prices checked on December 23, 2026. They are list prices in US dollars and can change without notice. The worked example is invented. Written by Sam at OpsGrit with AI assistance and an automated editorial review. If you spot something wrong, [tell us](/contact).
+
+- [Salesforce: Agentforce pricing](https://www.salesforce.com/agentforce/pricing/?bc=HL). Flex Credits, conversation price and vendor examples.
+- [Salesforce: Flexible Agentforce pricing announcement](https://www.salesforce.com/news/press-releases/2025/05/15/agentforce-flexible-pricing-news/). States 20 credits, or $0.10, per action.
+- [Microsoft Learn: Copilot Studio billing rates and management](https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management). Credits per feature, reasoning model billing and overage enforcement.
+- [VDF AI: AI agent pricing models in 2026](https://vdf.ai/blog/ai-agent-pricing-models/). A comparison verified by its authors on December 13, 2026, used here for the pack, seat and outcome prices. A vendor blog.
+- [QueryNow: AI agent pricing](https://www.querynow.com/ai-agent-pricing). Lists the $0.01 pay-as-you-go credit price. A services company.
+
+## Related guides
+
+- [AI Workflow Cost and Budget Control](/blog/ai-workflow-cost-budget-control)
+- [Enterprise AI Agent Platform Scorecard](/blog/enterprise-ai-agent-platform-evaluation-scorecard-operations-teams)
+- [AI Agents vs Workflows for Operations](/blog/ai-agents-vs-workflows-operations)
+- [What to Automate First](/blog/what-to-automate-first-process-prioritization)

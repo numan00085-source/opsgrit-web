@@ -244,7 +244,7 @@ function linkMd(path: string): string {
   const title = slug ? ix.postTitle.get(slug) : undefined;
   if (title) return `[${title.split(":")[0].trim()}](${path})`;
   const names: Record<string, string> = {
-    "/tools": "Free tools", "/tools/roi-calculator": "Automation ROI calculator", "/tools/sop-builder": "SOP builder",
+    "/tools": "Free tools", "/tools/roi-calculator": "Automation ROI calculator", "/tools/agent-cost-calculator": "AI agent cost calculator", "/tools/sop-builder": "SOP builder",
     "/tools/stack-audit": "Tech stack audit worksheet", "/glossary": "Glossary", "/editorial-policy": "Editorial policy",
     "/advertise": "Advertise with OpsGrit", "/contact": "Contact", "/affiliate-disclosure": "Affiliate disclosure",
     "/privacy-policy": "Privacy policy", "/about": "About OpsGrit", "/blog": "All articles", "/unsubscribe": "Unsubscribe",

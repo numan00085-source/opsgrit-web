@@ -29,6 +29,7 @@ ${sections}
 
 ## Free tools
 
+- [AI agent cost calculator](${SITE.url}/tools/agent-cost-calculator): compare per-action, per-conversation, credit and outcome pricing.
 - [ROI calculator](${SITE.url}/tools/roi-calculator): estimate the return on an automation project.
 - [SOP builder](${SITE.url}/tools/sop-builder): turn a process into a standard operating procedure.
 - [Invoice generator](${SITE.url}/tools/invoice-generator): build and print or save a clean invoice with tax, discount and payment terms.

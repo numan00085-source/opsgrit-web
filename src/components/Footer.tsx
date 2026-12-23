@@ -63,6 +63,7 @@ export default function Footer() {
           <h3 className="text-sm font-semibold text-white">Company</h3>
           <ul className="mt-4 space-y-2 text-sm">
             <li><Link className="hover:text-gold-300" href="/tools">Free tools</Link></li>
+            <li><Link className="hover:text-gold-300" href="/2027-readiness">2027 readiness</Link></li>
             <li><Link className="hover:text-gold-300" href="/glossary">Glossary</Link></li>
             <li><Link className="hover:text-gold-300" href="/about">About</Link></li>
             <li><Link className="hover:text-gold-300" href="/editorial-policy">Editorial policy</Link></li>

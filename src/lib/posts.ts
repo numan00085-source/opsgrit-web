@@ -160,3 +160,30 @@ export function getTakeaways(content: string): string[] {
 export function plainContent(content: string): string {
   return content.replace(/<\/?(RaciEmbed|ToolCard|Download|PartnerCard)\b[^>]*>/g, "");
 }
+
+const STOP = new Set("the and for with your from that this what how a an of to in on it is are or vs by not operations teams team guide template checklist practical".split(" "));
+const terms = (p: PostMeta) => new Set(`${p.title} ${p.excerpt}`.toLowerCase().match(/[a-z0-9]{3,}/g)?.filter((w) => !STOP.has(w)) ?? []);
+
+/**
+ * Guides a reader of this article would want next. Scores shared topic words (rare words count more), links between the
+ * two articles, and category, instead of just showing the newest posts.
+ */
+export function getRelated(post: Post, limit = 4): PostMeta[] {
+  const all = getAllPosts();
+  const df = new Map<string, number>();
+  const bags = new Map(all.map((p) => [p.slug, terms(p)] as const));
+  for (const bag of bags.values()) for (const w of bag) df.set(w, (df.get(w) ?? 0) + 1);
+  const mine = bags.get(post.slug) ?? terms(post);
+  return all
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => {
+      let score = p.category === post.category ? 1 : 0;
+      for (const w of bags.get(p.slug) ?? []) if (mine.has(w)) score += Math.log(all.length / (df.get(w) ?? 1));
+      if (post.content.includes(`(/blog/${p.slug})`)) score += 3;
+      if (p.content.includes(`(/blog/${post.slug})`)) score += 3;
+      return { p, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map(({ p }) => p);
+}

@@ -5,6 +5,7 @@ import { SITE, CATEGORIES } from "@/lib/site";
 let cached: string | null = null;
 
 const TOOLS = [
+  ["/tools/agent-cost-calculator", "AI agent cost calculator", "compare per-action, per-conversation, credit and outcome pricing for an AI agent"],
   ["/tools/roi-calculator", "Automation ROI calculator", "hours saved, payback and first-year ROI from your own numbers"],
   ["/tools/sop-builder", "SOP builder", "turns a short form into a structured procedure to copy or download"],
   ["/tools/stack-audit", "Tech stack audit worksheet", "inventory tools, owners, costs and overlap; export to CSV"],

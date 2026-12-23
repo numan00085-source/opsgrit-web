@@ -1,0 +1,193 @@
+---
+title: "Hire, Move, Retire: An Onboarding and Offboarding SOP for AI Agents"
+seoTitle: "AI Agent Onboarding and Offboarding SOP"
+metaDescription: "Give every AI agent a job description, its own identity, an accountable sponsor and an end date. A ready SOP with an agent record, probation plan and exit steps."
+slug: "ai-agent-onboarding-offboarding-sop-identity-owner-sponsor"
+category: "Process SOPs"
+excerpt: "You would not give a new hire a colleague's password and no manager, yet many AI agents start exactly that way. This SOP borrows what HR and IT already do for people: a job description, a separate identity, a probation period, role-change reviews and a proper last day."
+date: "2026-12-23"
+author: "Sam"
+coverImage: "/images/ai-agent-onboarding-offboarding-sop-identity-owner-sponsor-cover.webp"
+featured: false
+shortAnswer: "Treat each AI agent like a new team member. Before it starts, write its job and limits, give it its own identity, and name a business sponsor and a technical owner. Run a probation period with human approval, review access whenever its job or sponsor changes, and retire it properly by revoking credentials, clearing queues and archiving logs. No sponsor means no agent."
+faq:
+  - q: "Why does an AI agent need its own identity?"
+    a: "So you can see what it did, limit what it can reach and switch it off without affecting anyone else. When an agent uses a person's login, the logs blame the person and offboarding that person can break the work."
+  - q: "What is the difference between an owner and a sponsor?"
+    a: "In Microsoft's Entra Agent ID model, a sponsor is accountable for the business purpose and decides whether the agent should continue. An owner handles the technical side such as configuration and credentials. The split is useful even if you do not use Microsoft."
+  - q: "What happens when an agent's sponsor leaves the company?"
+    a: "Transfer sponsorship before their last day, or pause the agent. Add the question to your employee offboarding checklist, because that is the moment agents tend to become orphans."
+  - q: "How long should an agent's probation last?"
+    a: "Long enough to see normal and unusual cases. We suggest at least 100 real tasks or 30 days, whichever is later, with a person approving every consequential action."
+  - q: "Do simple automations need this too?"
+    a: "Not all of it. A fixed workflow that moves data between two systems needs an owner and its own credentials. Save the full process for agents that choose their own steps or act outside the company."
+---
+
+Picture a new employee who starts on Monday with no job description, no manager, and a sticky note with somebody else's password. They work nights. Nobody reviews what they do. When the colleague whose password they use quits, nobody remembers to tell them.
+
+Nobody would hire a person this way. It is a fair description of how plenty of AI agents begin.
+
+In RSA's December 2026 survey of 2,551 security and IT leaders, only a third of organizations had more than half of their agents tied to an identifiable human owner with lifecycle controls. RSA sells identity products and its respondents work at large companies, but the pattern will be familiar to anyone who has found an automation still running under a former employee's account.
+
+The fix does not need new software. Your company already has a process for people joining, moving and leaving. This SOP applies it to agents.
+
+## The rule that does most of the work
+
+> **No sponsor, no agent.** Every agent has one named person who is accountable for what it does. If that person leaves and nobody takes over, the agent is paused the same day.
+
+Everything below supports that sentence.
+
+Microsoft's identity system for agents builds the same idea into the product. Creating an agent identity requires a sponsor, while a technical owner is optional. The documentation describes the sponsor as the one who decides on renewal, extension or removal, and who can say whether an agent's behavior is expected during an incident.
+
+| Role | Question they answer | Typical person |
+| --- | --- | --- |
+| Sponsor | Should this agent exist, and is it doing its job? | The manager of the process |
+| Technical owner | How is it built, connected and repaired? | Whoever maintains the automation |
+| Reviewer | Is this specific action all right? | A trained team member |
+
+In a small company one person may hold two of these. The sponsor and the reviewer should be different people if the agent touches money.
+
+## Part 1: Joining
+
+### Write the job description
+
+One page, plain words. If you cannot fill it in, you are not ready to build.
+
+> **Name:** Returns Assistant
+> **Job:** Reads return requests, checks them against policy, drafts a reply
+> **It may:** read orders and policy pages, draft messages, add a tag
+> **It may not:** issue refunds, change orders, contact anyone except the requester
+> **Hands over to a person when:** the order is over $150, the customer mentions injury or legal action, or the policy does not cover the case
+> **Good looks like:** 90 percent of drafts sent with no edits or small ones
+> **Sponsor:** Priya N., Customer Operations. **Technical owner:** Sam T.
+> **Start:** January 11. **Review:** April 11. **Ends unless renewed:** July 11
+
+The last line is the most useful one. People have no expiry date and agents should. A renewal takes the sponsor five minutes, and it catches the ones nobody needs any more. The names here are invented.
+
+### Give it its own identity
+
+- A separate service account or agent identity. Never a person's login, and never shared with another agent.
+- A name that explains itself in a log at 2 a.m., such as `agent-returns-assistant`.
+- Credentials in your password vault with an expiry date.
+- Access that matches the "may" list and nothing else. If the platform offers only broad access, write that down as a risk the sponsor accepts by name.
+
+Our [connector access review](/blog/ai-agent-connector-access-review-oauth-scopes-owners) explains how to read permission scopes if this part is new to you.
+
+### Add it to the register
+
+One row per agent: name, sponsor, technical owner, systems it touches, whether it can write or only read, review date, and a link to its [kill switch card](/blog/ai-agent-kill-switch-runbook-stop-compromised-agent). A spreadsheet is fine. Twenty accurate rows beat an expensive tool with six.
+
+## Part 2: Probation
+
+New agents earn trust in stages. Move up only when the evidence says so.
+
+| Stage | What it does | Exit test |
+| --- | --- | --- |
+| Shadow | Drafts answers nobody sends, next to a person doing the real work | 50 tasks compared, disagreements understood |
+| Supervised | Drafts, and a person approves each one | 100 tasks or 30 days, target quality met |
+| Sampled | Acts on low-risk cases, with a person checking a sample | Error rate stable for a month |
+| Trusted | Acts within limits, with alerts and a quarterly review | Ongoing |
+
+Many agents should stay at Supervised for good, and that is a success, not a delay. A drafting assistant that saves four minutes a case with a person on the send button is a perfectly good outcome.
+
+**Hold a 30-day review.** The sponsor, the technical owner and one person who works with the output each bring one example: a good result, a bad one, a strange one. Then choose one of three: promote, keep at this stage, or stop.
+
+Write down what the agent got wrong. Those cases become its permanent [test set](/blog/evaluate-ai-workflow-test-set-accuracy), and you will run them again after every change.
+
+## Part 3: Moving
+
+People change jobs. Agents do too, just without an announcement. A drafting assistant gets one extra permission, then another, and six months later it is issuing refunds under a job description that says it may not.
+
+Any of these triggers a re-review before the change goes live:
+
+- It gains a new system, a new permission or a new audience.
+- It moves from drafting to acting.
+- The model or the platform underneath changes.
+- Its sponsor or technical owner changes.
+- Its volume more than doubles.
+
+The review is short: update the job description, re-run the test set, confirm access still matches the job, get the sponsor's yes. When the job changes, **remove the old access as well as adding the new**. This is the step that gets missed for people, and it gets missed for agents for the same reason. Nobody complains about having too much.
+
+### When a sponsor moves on
+
+Put one question into your employee offboarding checklist: "Which agents and automations does this person sponsor, own or lend a login to?" Ask it at resignation, not on the last day.
+
+1. Search the register for their name.
+2. Search your automation tools for anything running under their account.
+3. Transfer each one to a named person who has read the job description and agreed, or pause it.
+
+Microsoft's current documentation includes workflow templates that notify managers and co-sponsors when a sponsor moves or leaves. In a smaller setup, a calendar reminder and a search do the same work. Our [employee offboarding SOP](/blog/employee-offboarding-sop-deprovisioning-assets-audit) has the full list to add this to.
+
+## Part 4: Leaving
+
+Agents rarely get a last day. They stop being useful, somebody builds a better one, and the old one keeps its keys. Retire an agent when its purpose ends, it fails two reviews in a row, its sponsor is gone or a replacement is live.
+
+**The exit steps, in order:**
+
+1. Tell the people who rely on it, with a date and what happens instead.
+2. Turn off its triggers: schedules, webhooks and inbox rules.
+3. Clear anything queued or scheduled.
+4. Revoke its credentials and remove its role in every system on its register row.
+5. Test an old credential and confirm that it fails.
+6. Export its logs and keep them for as long as your records policy requires.
+7. Save its instructions and test set. The next version will want them.
+8. Remove stored customer data the agent no longer needs.
+9. Mark the register row retired, with the date and the name of whoever did it.
+
+Do not delete the row. "Which agent sent this in March?" is a question you may have to answer next year.
+
+If the agent helped with hiring, credit or similar decisions about people, retention may be a legal duty. Colorado's new law, for example, asks for at least three years. See our [January 2027 AI rules guide](/blog/ai-compliance-checklist-january-2027-operations-teams).
+
+## Start with the agents you already have
+
+You probably have some running now. A first pass takes about half a day.
+
+**Hour 1: find them.** Check your automation tools, the connected-apps page in your email and file system, your AI vendor accounts and expense claims. The [shadow agents guide](/blog/shadow-ai-agents-governance-find-control-unauthorized-automations) goes deeper.
+
+**Hour 2: ask who sponsors each one.** Post the list in a shared channel and say that anything unclaimed by Friday will be paused.
+
+**Hour 3: pause the unclaimed.** Pause, do not delete. If someone shouts, you have found the sponsor.
+
+**Hour 4: write job descriptions for the riskiest three.** That means those that send things outside, touch money or change records.
+
+An invented but typical result for a 40-person company: 14 agents and automations found, 9 claimed, 5 paused, 1 of those reclaimed by lunchtime. Two were running under the account of someone who left in August. Total cost, one morning.
+
+<ToolCard href="/tools/sop-builder" title="SOP builder">Turn these four parts into your own written procedure, with roles, steps and a change log you can hand to IT and HR.</ToolCard>
+
+## The one-page version
+
+- [ ] Job description written, including what it may not do
+- [ ] Sponsor and technical owner named, and both have agreed
+- [ ] Own identity, minimum access, expiring credentials
+- [ ] Register row and kill switch card done
+- [ ] Shadow, then supervised, with a 30-day review
+- [ ] Re-review on any change of access, model, audience or sponsor
+- [ ] Sponsor question added to employee offboarding
+- [ ] End date set, and retirement steps followed when it arrives
+
+## Key takeaways
+
+- Every agent needs one accountable person. If nobody will sponsor it, pause it.
+- A one-page job description with a "may not" list and an end date prevents most drift.
+- Separate identities make agents visible, limitable and removable.
+- Promote agents on evidence, and accept that many should always have a person approving.
+- Add agents to your employee offboarding checklist, because that is where orphans come from.
+
+## Sources and further reading
+
+Checked on December 23, 2026. Written by Sam at OpsGrit with AI assistance and an automated editorial review. If you spot something wrong, [tell us](/contact).
+
+- [Microsoft Learn: Owners, sponsors and managers in Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers). Role definitions, and who can disable or restore an agent identity.
+- [Microsoft Learn: Best practices for Entra Agent ID](https://learn.microsoft.com/entra/agent-id/best-practices-agent-id). Assigning a sponsor at creation and checking it stays current.
+- [Microsoft Learn: What's new in Entra Agent ID](https://learn.microsoft.com/en-us/entra/agent-id/whats-new-agent-id). Sponsor workflow templates.
+- [RSA: AI agent survey, December 2026](https://www.rsa.com/news/press-releases/nearly-80-of-organizations-need-more-than-an-hour-to-stop-a-compromised-agent/). Ownership figures. RSA sells identity security products.
+- [Colorado General Assembly: SB26-189](https://leg.colorado.gov/bills/sB26-189). The three-year record requirement for covered tools.
+
+The job description, stages, thresholds and exit steps are OpsGrit's own starting points, not a standard.
+
+## Related guides
+
+- [AI Agent Kill Switch Runbook](/blog/ai-agent-kill-switch-runbook-stop-compromised-agent)
+- [Joiner-Mover-Leaver Access Workflow](/blog/joiner-mover-leaver-access-workflow-template)
+- [Employee Offboarding SOP](/blog/employee-offboarding-sop-deprovisioning-assets-audit)
+- [AI Agent Safety Boundary Template](/blog/ai-agent-safety-boundary-template)

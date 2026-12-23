@@ -1,9 +1,12 @@
 ---
 title: "Shadow AI Agents Governance: Find and Control Unauthorized Automations Before Data Leaks"
+seoTitle: "Shadow AI Agents: Find and Govern Them"
+metaDescription: "Find AI agents and automations built outside IT, score their risk, register them in minutes and respond when one leaks data. Includes a template and checklist."
 slug: "shadow-ai-agents-governance-find-control-unauthorized-automations"
 category: "AI Automation"
 excerpt: "A practical playbook for discovering agent-like automations spun up outside IT, assessing their risk, and putting a lightweight registration and review process in place."
 date: "2026-11-25"
+updated: "2026-12-23"
 author: "Sam"
 coverImage: "/images/shadow-ai-agents-governance-find-control-unauthorized-automations-cover.webp"
 featured: false
@@ -79,7 +82,7 @@ Flag any automation meeting two or more agent characteristics for formal risk ev
 
 ## Risk scoring framework: data sensitivity, autonomy level, and blast radius
 
-Score every discovered agent across three core dimensions: **Data Sensitivity**, **Autonomy Level**, and **Blast Radius**. Assign a score of 1 to 4 for each factor, then multiply them to get a total risk score between 1 and 64. 
+Score every discovered agent across three core dimensions: **Data Sensitivity**, **Autonomy Level**, and **Blast Radius**. Assign a score of 1 to 4 for each factor, then multiply them to get a total risk score between 1 and 64.
 
 This multiplicative model ensures that an agent working with public data never triggers a critical alert, while an autonomous agent touching sensitive records immediately moves to the top of the remediation queue.
 
@@ -87,9 +90,9 @@ This multiplicative model ensures that an agent working with public data never t
 
 Evaluate every unauthorized workflow using these criteria:
 
-* **Data Sensitivity (1–4):** Level 1 covers public web data. Level 2 covers internal non-sensitive records like standard operational logs. Level 3 covers confidential internal data like non-public financial reports or sales pipelines. Level 4 covers restricted data, including PII, customer credentials, financial payment data, or healthcare records.
-* **Autonomy Level (1–4):** Level 1 requires human approval before executing any action. Level 2 reads data automatically but queues write actions for review. Level 3 writes data or executes API calls automatically with predefined rules. Level 4 makes autonomous decisions using dynamic prompt logic without human intervention.
-* **Blast Radius (1–4):** Level 1 affects a single user or local file. Level 2 updates records in a single internal system like a standard CRM object. Level 3 writes to core enterprise systems, sends external emails, or modifies production databases. Level 4 holds administrative credentials or broadcasts data externally to public or third-party webhooks.
+* **Data Sensitivity (1-4):** Level 1 covers public web data. Level 2 covers internal non-sensitive records like standard operational logs. Level 3 covers confidential internal data like non-public financial reports or sales pipelines. Level 4 covers restricted data, including PII, customer credentials, financial payment data, or healthcare records.
+* **Autonomy Level (1-4):** Level 1 requires human approval before executing any action. Level 2 reads data automatically but queues write actions for review. Level 3 writes data or executes API calls automatically with predefined rules. Level 4 makes autonomous decisions using dynamic prompt logic without human intervention.
+* **Blast Radius (1-4):** Level 1 affects a single user or local file. Level 2 updates records in a single internal system like a standard CRM object. Level 3 writes to core enterprise systems, sends external emails, or modifies production databases. Level 4 holds administrative credentials or broadcasts data externally to public or third-party webhooks.
 
 ### Risk Matrix and Triage Priorities
 
@@ -102,7 +105,7 @@ Evaluate every unauthorized workflow using these criteria:
 
 ### Worked Example: Triage in Action
 
-For example, imagine a sales manager who deploys an unauthorized workflow using a third-party LLM to read customer emails, draft responses, and write updates directly back to CRM contact records. 
+For example, imagine a sales manager who deploys an unauthorized workflow using a third-party LLM to read customer emails, draft responses, and write updates directly back to CRM contact records.
 
 * **Data Sensitivity:** Level 4 (Customer emails containing PII)
 * **Autonomy Level:** Level 3 (Writes updates automatically without human approval)
@@ -124,10 +127,10 @@ Start with a form that lives where work already happens. If your team uses Jira,
 - Expected runtime schedule (cron, event-driven, manual trigger)
 - Expiration date (default 90 days, max 180)
 
-**Approval routing:** 
+**Approval routing:**
 Route to the technical owner first for a quick sanity check (does this agent actually exist, are the scopes real). Then to the data steward for the highest classification touched. Finally to the automation platform admin for platform policy compliance. Three approvals, each with a 48-hour SLA. If any step times out, the request escalates to the requester's manager.
 
-**Automatic expiration:** 
+**Automatic expiration:**
 Every registration gets a calendar invite for the expiration date with a one-click renewal link. Two weeks before expiry, the system emails both owners. No response means the agent is suspended: API keys revoked, webhooks disabled, and scheduled runs paused. Reinstatement requires a new registration.
 
 **Lightweight review template (copy into your ticket description):**
@@ -223,20 +226,20 @@ Start monitoring the moment an agent is registered. The goal is to catch three t
 
 When an unregistered agent leaks data, treat it as a security incident with an automation-specific runbook. The goal is to stop the leak, preserve evidence, notify the right people, and trace the root cause to the agent’s registration gap.
 
-**1. Contain in minutes** 
-- **Revoke the agent's credentials:** Rotate API keys, OAuth tokens, and service-account passwords it used. 
-- **Disable the trigger**, turn off the webhook, schedule, or event subscription that invokes the agent. 
-- **Isolate the runtime**, if the agent runs on a managed platform, pause the workflow or detach the connector; if it runs on a user’s machine, block its network egress at the endpoint level.
+**1. Contain in minutes**
+- **Revoke the agent's credentials:** Rotate API keys, OAuth tokens, and service-account passwords it used.
+- **Disable the trigger:** turn off the webhook, schedule, or event subscription that invokes the agent.
+- **Isolate the runtime:** if the agent runs on a managed platform, pause the workflow or detach the connector; if it runs on a user’s machine, block its network egress at the endpoint level.
 
-**2. Preserve evidence** 
-- Export the agent’s execution logs, prompt history, and any stored outputs to a read-only bucket. 
-- Snapshot the configuration (scopes, prompts, connected systems) from the platform or the user’s export. 
+**2. Preserve evidence**
+- Export the agent’s execution logs, prompt history, and any stored outputs to a read-only bucket.
+- Snapshot the configuration (scopes, prompts, connected systems) from the platform or the user’s export.
 - Record the exact data fields exposed and the downstream systems that received them.
 
-**3. Determine scope fast** 
+**3. Determine scope fast**
 Cross-reference the agent’s connections against the **shadow AI agent registration template** (section 5). If the agent was never registered, treat every system it touched as potentially compromised until proven otherwise.
 
-**4. Notify** 
+**4. Notify**
 | Audience | Timing | Content |
 | --- | --- | --- |
 | Security ops | Immediate | Agent ID, credentials revoked, data types leaked |
@@ -244,52 +247,52 @@ Cross-reference the agent’s connections against the **shadow AI agent registra
 | Business sponsor | Within 4 hours | Business impact, containment status |
 | Platform admin | Same day | Connector scopes to audit, similar agents to hunt |
 
-**5. Root cause analysis** 
-- **Why was it unregistered?** Missing onboarding path, unclear policy, or deliberate bypass? 
-- **How did it gain access?** Over-scoped OAuth grant, shared credential, or inherited permission? 
+**5. Root cause analysis**
+- **Why was it unregistered?** Missing onboarding path, unclear policy, or deliberate bypass?
+- **How did it gain access?** Over-scoped OAuth grant, shared credential, or inherited permission?
 - **What controls failed?** Gap in discovery scanning, no guardrail on connector creation, or no quarterly review?
 
-**6. Remediate and close** 
-- Register the agent (or decommission it) using the template. 
-- Add a guardrail rule that blocks the same connector scope combination for future agents. 
-- Update the discovery scan to flag the pattern. 
+**6. Remediate and close**
+- Register the agent (or decommission it) using the template.
+- Add a guardrail rule that blocks the same connector scope combination for future agents.
+- Update the discovery scan to flag the pattern.
 - Document the incident in the quarterly review checklist so the pattern is reviewed at the next cycle.
 
 ## Scaling the program: automation platform governance, policy as code, and culture change
 
 The shift from manual review to platform-enforced guardrails happens in three layers: policy as code in the automation platform, policy checks in CI/CD, and enablement that makes the safe path the easiest path.
 
-**Platform-enforced guardrails** 
+**Platform-enforced guardrails**
 Define boundaries once in the platform, allowed connectors, maximum data classifications, required approval gates, and enforce them at deploy time. Treat automation artifacts (workflows, agents, connectors) as code: versioned, reviewed, and tested. A policy-as-code rule might read: "Any agent that writes to a financial system requires a finance-owner approval and a data-classification tag of `restricted`." The platform blocks deployment until the rule passes.
 
-**CI/CD integration** 
-Add a policy scan step to every automation pipeline. The scan validates: 
-- Connector scopes match the declared purpose 
-- No hardcoded secrets or over-permissioned service accounts 
-- Blast-radius tags are present and accurate 
-- Guardrail documentation is linked to a completed boundary template. 
+**CI/CD integration**
+Add a policy scan step to every automation pipeline. The scan validates:
+- Connector scopes match the declared purpose
+- No hardcoded secrets or over-permissioned service accounts
+- Blast-radius tags are present and accurate
+- Guardrail documentation is linked to a completed boundary template.
 
 Fail the build on violations. Surface results in the PR so creators fix issues before merge.
 
-**Enablement over blockade** 
-Creators bypass controls when the approved path is slower than the shadow path. Provide: 
-- Pre-approved starter kits for common patterns (invoice ingestion, ticket enrichment, report generation) 
-- A self-service catalog of vetted connectors with scoped credentials 
-- A guardrail library that implements common policies as reusable modules 
-- Office hours with platform engineers, not a ticket queue 
+**Enablement over blockade**
+Creators bypass controls when the approved path is slower than the shadow path. Provide:
+- Pre-approved starter kits for common patterns (invoice ingestion, ticket enrichment, report generation)
+- A self-service catalog of vetted connectors with scoped credentials
+- A guardrail library that implements common policies as reusable modules
+- Office hours with platform engineers, not a ticket queue
 
-**Worked example** 
+**Worked example**
 A 20-person ops team manages 50 automations. Before policy as code: quarterly reviews took two weeks, 12 agents ran unregistered, and three had excessive OAuth scopes. After embedding policy checks in CI/CD and publishing starter kits: review cycle drops to two days, zero unregistered agents at last audit, and scope violations caught at commit.
 
-**Scaling checklist** 
-- [ ] Policies codified as platform rules, not docs 
-- [ ] Policy scan step in every automation pipeline 
-- [ ] Starter kits cover top five creator use cases 
-- [ ] Guardrail library published and versioned 
-- [ ] Monthly metric: median time from idea to compliant deployment 
-- [ ] Quarterly retro with creators on friction points 
+**Scaling checklist**
+- [ ] Policies codified as platform rules, not docs
+- [ ] Policy scan step in every automation pipeline
+- [ ] Starter kits cover top five creator use cases
+- [ ] Guardrail library published and versioned
+- [ ] Monthly metric: median time from idea to compliant deployment
+- [ ] Quarterly retro with creators on friction points
 
-**Decision rule** 
+**Decision rule**
 If a creator asks for an exception twice, the pattern belongs in a starter kit or the policy needs revision, not another manual waiver.
 
 **Maturity quick reference**
@@ -324,6 +327,11 @@ Link the quarterly review to the [AI Agent Safety Checklist: 8 Controls for Oper
 
 Start this week by querying your identity provider for third-party OAuth grants with write or offline scopes and cross-referencing them against your automation catalog. Register any unaccounted agents using the template, then schedule the first quarterly review before the end of the month.
 
-## A note on sources
+## Sources and further reading
 
-This guide is written by Sam at OpsGrit from common operating practice, with AI assistance and an automated editorial review. It does not cite outside statistics or studies, and the templates and examples are starting points, so test them against your own data before you rely on them. If you spot something that looks wrong, [tell us](/contact).
+Written by Sam at OpsGrit with AI assistance and an automated editorial review. The templates, scores and thresholds here are OpsGrit's own starting points, so test them on your own work first. If you spot something wrong, [tell us](/contact).
+
+- [Microsoft Learn: Review permissions granted to enterprise applications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/manage-application-permissions). How to see and revoke app grants in Entra ID.
+- [Microsoft Learn: Manage consent to applications](https://learn.microsoft.com/entra/identity/enterprise-apps/manage-consent-requests). Restricting user consent and auditing existing apps.
+- [OWASP: LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025). Why over-permissioned agents cause harm, and how to limit them.
+- [RSA: AI agent survey, December 2026](https://www.rsa.com/news/press-releases/nearly-80-of-organizations-need-more-than-an-hour-to-stop-a-compromised-agent/). Figures on agent ownership and revocation. RSA sells identity security products.

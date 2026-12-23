@@ -1,0 +1,156 @@
+---
+title: "OpenAI Agent Builder Has Shut Down: What to Do Now, With or Without an Export"
+seoTitle: "OpenAI Agent Builder Shutdown: Migration Checklist"
+metaDescription: "Agent Builder closed on November 30, 2026. Find what broke, rebuild with or without an export, choose the SDK or workspace agents, and watch the next dates."
+slug: "openai-agent-builder-shutdown-migration-checklist"
+category: "Ops Stack"
+excerpt: "OpenAI switched off Agent Builder, its Evals platform and stored prompts on November 30, 2026. If a workflow in your company went quiet this month, this guide helps you find it, recover it even without an export, choose where it should live next and avoid being caught by the model shutdowns due in early 2027."
+date: "2026-12-23"
+author: "Sam"
+coverImage: "/images/openai-agent-builder-shutdown-migration-checklist-cover.webp"
+featured: false
+shortAnswer: "Agent Builder is gone, along with OpenAI's Evals platform and stored prompt objects. If you saved the code export, run it with the Agents SDK or use it to recreate a ChatGPT Workspace Agent. If you did not, rebuild from your requirements, run history and the people who used it. Test side by side before going live, then check your remaining model names against the 2027 shutdown dates."
+faq:
+  - q: "When did OpenAI Agent Builder shut down?"
+    a: "On November 30, 2026. OpenAI announced the wind-down on June 3, 2026. The Evals platform and reusable prompt objects closed on the same day."
+  - q: "What replaces Agent Builder?"
+    a: "OpenAI names two destinations. The Agents SDK is for agents built in code. ChatGPT Workspace Agents are for agents described in natural language and shared with a team, and need a Business, Enterprise or Edu workspace."
+  - q: "Can I recover a workflow if I never exported it?"
+    a: "OpenAI's guide tells people without an export to rebuild from their workflow requirements and configuration. Screenshots, prompts stored elsewhere, logs in connected systems and the people who used it are your best raw material."
+  - q: "Does ChatKit still work?"
+    a: "OpenAI says ChatKit remains available. A chat widget that depended on a hosted Agent Builder workflow still needs a new agent behind it, and OpenAI points to a custom ChatKit integration for running your own."
+  - q: "Do we have to stay with OpenAI?"
+    a: "No. A shutdown is a fair moment to compare other automation tools. Weigh the switching effort against how much of the workflow is really specific to one vendor."
+---
+
+Some outages announce themselves. This one mostly did not. On November 30, 2026 OpenAI switched off Agent Builder, the visual canvas for connecting agents, tools and logic. If a side project built on it was feeding a lead list or drafting replies, it may have just gone quiet, and quiet is easy to miss in December.
+
+OpenAI gave notice on June 3, so there were about six months to prepare. Plenty of teams did not, usually because the person who built the workflow had moved on. This guide is for the ones finding out now.
+
+## What closed, and what did not
+
+| Item | Status | Where OpenAI points you |
+| --- | --- | --- |
+| Agent Builder | Shut down November 30, 2026 | Agents SDK or ChatGPT Workspace Agents |
+| Evals platform | Read-only October 31, shut down November 30 | Promptfoo, a third-party open-source tool |
+| Reusable prompt objects | Shut down November 30 | Prompts kept in your own code |
+| New self-serve fine-tuning jobs | Closed December 15, moved up from January 6 | Existing tuned models keep running for now |
+| ChatKit | Still available | A custom integration if you host the agent |
+
+The first row and the last explain most of the confusion. You may still see your chat box on the page. The box survived. The workflow behind it did not.
+
+## Step 1: Find what is broken
+
+Do not rely on error emails. Look in four places.
+
+1. **Your code and website.** Search for workflow IDs, which start with `wf_`, and for calls to stored prompt IDs. Anything you find pointed at something that no longer exists.
+2. **Connected systems.** In your CRM, help desk or spreadsheet, look for a record type that stopped updating around December 1.
+3. **Your OpenAI usage page.** A project whose usage dropped to zero at the end of November is a strong clue.
+4. **People.** Ask in your team channel: "Did anything that used to happen automatically stop this month?" It is the fastest of the four.
+
+List what you find in a simple table: what it did, who depended on it, how often it ran, and what people are doing instead. That last column tells you how urgent it is. If the honest answer is "nobody noticed", you have found something to retire instead of rebuild.
+
+## Step 2: Work out what you still have
+
+**You have the code export.** This is the good case. The export was TypeScript or Python written for the Agents SDK. Check that you have the whole file, then look for what it does not contain: logins, connected-app permissions and deployment settings. OpenAI's guide says those need separate review.
+
+**You have no export.** OpenAI's guidance is to rebuild from your requirements and configuration. Gather these before anyone writes anything:
+
+- Screenshots of the canvas in tickets, slide decks or chat threads.
+- Instructions that were pasted from a document, which often still exists.
+- Inputs and outputs left behind in connected systems. Twenty real examples are worth more than anyone's memory.
+- The person who used the output. They know the exceptions.
+
+Then write the workflow as plain sentences, one per step, including what should happen when something fails. For example:
+
+> When a form arrives, read the message. If it is a refund request, look up the order. If the order is found and under $100, draft a refund reply for a person to approve. If the order is not found, ask the customer for the number once. If they do not answer in two days, close it with a note.
+
+Those five sentences are your specification. They work for the SDK, a workspace agent, or a different vendor entirely.
+
+## Step 3: Choose where it lives next
+
+| Question | Points to the Agents SDK | Points to a Workspace Agent | Points elsewhere |
+| --- | --- | --- | --- |
+| Who uses it? | Customers, or another system | Your own team, inside ChatGPT | Your team, inside another tool |
+| Must it follow the same path every time? | Yes | Some variation is fine | Yes, and there is little judgment involved |
+| Who will maintain it? | A developer you still have | A process owner | An operations person who knows the tool |
+| What do you need? | Hosting, monitoring, code review | Business, Enterprise or Edu workspace | A subscription and connectors |
+
+OpenAI itself warns that workflows depending on strong determinism may not carry over faithfully to a workspace agent. In plain words, if step 3 must always follow step 2, do not hand the job to something that decides its own order.
+
+The right-hand column deserves a real look. Many Agent Builder projects were a straight line with one AI step in the middle. That is a job for an ordinary automation tool, and our comparison of [Zapier, Make and n8n](/blog/zapier-vs-make-vs-n8n-ops-teams) may save you from hosting code you did not want. The guide on [agents versus workflows](/blog/ai-agents-vs-workflows-operations) helps if you are unsure which one you have.
+
+## Step 4: Rebuild with a safety net
+
+**Start read-only.** Let the new version draft and suggest before it sends or edits. You are testing two things at once, the logic and the permissions.
+
+**Use fresh credentials.** Do not reuse the old key. Give the new agent its own identity with only the access it needs, and delete the old connection in each system it touched.
+
+**Recreate your tests.** If you used OpenAI's Evals, those datasets are no longer in the dashboard. OpenAI's suggested replacement is Promptfoo. The tool matters less than the examples, so take the 20 real cases from Step 2 and write the expected result next to each one. Our guide to [building a test set](/blog/evaluate-ai-workflow-test-set-accuracy) shows how.
+
+**Test the refusals.** OpenAI's guide recommends checking which tools ran, what data they received and whether a rejected action still had side effects. That last one is the test people skip. Decline an action in testing, then look in the connected system to confirm that nothing changed.
+
+### An example with invented numbers
+
+A 25-person company had an Agent Builder workflow sorting inbound sales forms. It handled about 40 a week. It stopped on November 30, and nobody noticed until December 11, when a salesperson asked why the pipeline was thin.
+
+- 11 days at roughly 6 a day is about 66 unsorted forms.
+- They cleared the backlog by hand in one afternoon, oldest first, with an apology line for anyone who had waited over a week.
+- They had no export, but had 60 past forms with their final labels in the CRM.
+- They rewrote the job as four sentences and realized three were fixed rules. Only one needed AI, reading free text to guess the product.
+- They built it in the automation tool they already paid for, and kept 20 labelled forms as a permanent test.
+
+The rebuild was smaller than the original. That is common, because first versions collect parts nobody needs.
+
+## Step 5: Look at what shuts down next
+
+Agent Builder was one entry on a longer calendar. A developer blog that tracks OpenAI's deprecations page lists these, among others. Confirm each one on OpenAI's own page before you plan around it.
+
+| Date | What is listed |
+| --- | --- |
+| December 11, 2026 | gpt-5, gpt-5-mini, gpt-5-nano, o3 (passed) |
+| January 6, 2027 | tts-1, tts-1-hd and gpt-4o-mini-tts |
+| January 14, 2027 | gpt-4o, gpt-4o-mini, gpt-4.1 and gpt-4.1-mini snapshots |
+| February 26, 2027 | whisper-1 and several transcription models |
+| April 1, 2027 | gpt-5.1, gpt-5.3-codex and gpt-5.4-nano |
+
+The January 14 line is the one to act on. Those model names tend to sit in small scripts, spreadsheet add-ons and automation steps written in 2024 and 2025. Search for them today. Check inside your automation tools too, where the model is chosen from a dropdown that nobody has opened since.
+
+Changing a model name is a one-line edit with a real chance of different behavior. Run your test set before and after.
+
+## Step 6: Make the next shutdown boring
+
+You cannot stop vendors from retiring products. You can stop it from being a surprise.
+
+- **Keep the recipe outside the kitchen.** Store prompts, logic and test cases in your own repository or shared drive. If the only copy lives in a vendor's canvas, you do not have a copy.
+- **Keep a register.** One line per AI workflow: vendor, product, model name, owner, last export date.
+- **Send notices to a group.** Subscribe a shared address, not a person, to each vendor's change announcements.
+- **Set a heartbeat.** If a workflow normally runs every day, alert when it has not. Our [monitoring guide](/blog/automation-monitoring-alerting-operations-teams) covers how. In the example above, a heartbeat would have cut 11 days to one.
+- **Export quarterly.** Put it on the calendar next to your access review.
+
+<ToolCard href="/tools/stack-audit" title="Tech stack audit worksheet">List each tool, owner and cost in one place, and add the model names your workflows depend on so the next retirement is a quick search.</ToolCard>
+
+## Key takeaways
+
+- Agent Builder, OpenAI Evals and stored prompts closed on November 30, 2026. ChatKit continues, but needs a working agent behind it.
+- Find broken workflows by searching for `wf_` IDs, checking for data that stopped updating and asking your team.
+- With an export, use the Agents SDK or recreate a workspace agent. Without one, write the workflow in plain sentences and rebuild from real examples.
+- If the steps must always run in the same order, choose code or an ordinary automation tool over a workspace agent.
+- Check your model names now. gpt-4o and gpt-4.1 snapshots are listed for January 14, 2027.
+
+## Sources and further reading
+
+Checked on December 23, 2026. Dates on vendor deprecation pages move, and one already moved earlier this month. Written by Sam at OpsGrit with AI assistance and an automated editorial review. If you spot something wrong, [tell us](/contact).
+
+- [OpenAI: Agent Builder retirement](https://developers.openai.com/api/docs/guides/agent-builder). The shutdown notice and ChatKit status.
+- [OpenAI: Migrate from Agent Builder](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder). Both paths, the no-export route and validation advice.
+- [OpenAI: Introducing AgentKit, with the June 3, 2026 update](https://openai.com/index/introducing-agentkit/). The original wind-down announcement.
+- [Freaky Jolly: OpenAI API deprecations timeline](https://www.freakyjolly.com/openai-api-deprecations-2026/). A third-party list of model shutdown dates.
+- [Pilae: OpenAI Evals shutdown and fine-tuning](https://pilae.com/blog/openai-chroma-ai-services-retirement). The change of the fine-tuning cutoff to December 15.
+
+## Related guides
+
+- [AI Agents vs Workflows for Operations](/blog/ai-agents-vs-workflows-operations)
+- [Zapier vs Make vs n8n for Ops Teams](/blog/zapier-vs-make-vs-n8n-ops-teams)
+- [Migrate Operations Tools Without Downtime](/blog/migrate-operations-tools-without-downtime-playbook)
+- [Evaluate an AI Workflow With a Test Set](/blog/evaluate-ai-workflow-test-set-accuracy)

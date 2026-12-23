@@ -5,7 +5,7 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
-import { getAllPosts, getPost, getTakeaways } from "@/lib/posts";
+import { getAllPosts, getPost, getRelated, getTakeaways } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 import { formatDate } from "@/components/PostCard";
 import TableOfContents from "@/components/TableOfContents";
@@ -28,6 +28,15 @@ function ArticleLink(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const affiliate = typeof props.href === "string" && /^https?:\/\/(www\.)?jotform\.com\/[^?#]*\?partner=/i.test(props.href);
   // eslint-disable-next-line jsx-a11y/anchor-has-content
   return affiliate ? <a {...props} rel="sponsored noopener noreferrer" target="_blank" /> : <a {...props} />;
+}
+
+// Wide tables scroll inside their own box, so a phone never has to scroll the whole page sideways.
+function ScrollTable(props: React.TableHTMLAttributes<HTMLTableElement>) {
+  return (
+    <div className="my-8 overflow-x-auto rounded-xl border border-cream-300 bg-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-500" role="region" aria-label="Table" tabIndex={0}>
+      <table {...props} className="!my-0 w-full min-w-[34rem] text-[15px] [&_td]:!px-4 [&_td]:!py-3 [&_th]:!px-4 [&_th]:!py-3" />
+    </div>
+  );
 }
 
 type Params = Promise<{ slug: string }>;
@@ -66,8 +75,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const others = getAllPosts().filter((p) => p.slug !== post.slug);
-  const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 4);
+  const related = getRelated(post, 4);
   const takeaways = getTakeaways(post.content);
   const topicSlug = post.category.toLowerCase().replace(/\s+/g, "-");
   const crumbs = {
@@ -161,6 +169,9 @@ export default async function ArticlePage({ params }: { params: Params }) {
             <img
               src={post.coverImage}
               alt={`Illustration for ${post.title}`}
+              width={1600}
+              height={900}
+              fetchPriority="high"
               className="mt-10 aspect-[16/9] w-full rounded-2xl border border-cream-300 object-cover shadow-[0_18px_40px_-24px_rgba(122,91,16,0.5)]"
             />
           )}
@@ -188,7 +199,7 @@ export default async function ArticlePage({ params }: { params: Params }) {
           <div id="article-body" className="prose prose-lg mt-10 max-w-none prose-a:underline-offset-4 prose-pre:bg-ink-900 prose-code:before:content-none prose-code:after:content-none prose-img:rounded-xl">
             <MDXRemote
               source={post.content}
-              components={post.sponsored ? { a: SponsoredLink, RaciEmbed, ToolCard, Download, PartnerCard } : { a: ArticleLink, RaciEmbed, ToolCard, Download, PartnerCard }}
+              components={post.sponsored ? { table: ScrollTable, a: SponsoredLink, RaciEmbed, ToolCard, Download, PartnerCard } : { table: ScrollTable, a: ArticleLink, RaciEmbed, ToolCard, Download, PartnerCard }}
               options={{
                 mdxOptions: {
                   remarkPlugins: [remarkGfm],
@@ -253,10 +264,16 @@ export default async function ArticlePage({ params }: { params: Params }) {
               <li key={r.slug}>
                 <Link
                   href={`/blog/${r.slug}`}
-                  className="card block p-5"
+                  className="card group flex h-full items-center gap-4 p-4"
                 >
-                  <span className="text-xs text-ink-500">{r.readTime}</span>
-                  <span className="mt-1 block font-semibold text-ink-900">{r.title}</span>
+                  {r.coverImage && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={r.coverImage} alt="" loading="lazy" width={160} height={90} className="hidden aspect-[16/9] w-32 shrink-0 rounded-lg object-cover sm:block" />
+                  )}
+                  <span>
+                    <span className="text-xs text-ink-500">{r.category} · {r.readTime}</span>
+                    <span className="mt-1 block font-semibold leading-snug text-ink-900 group-hover:text-gold-700">{r.title}</span>
+                  </span>
                 </Link>
               </li>
             ))}

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Free operations tools",
   description:
-    "Free, no-signup tools for operations teams: OpsGrit Bot, a migration cutover simulator, an automation ROI calculator, an automation readiness scorecard, an SOP builder, an invoice generator, a RACI matrix generator, an out-of-office email generator and a technology stack audit worksheet.",
+    "Free, no-signup tools for operations teams: OpsGrit Bot, a migration cutover simulator, an AI agent cost calculator, an automation ROI calculator, an automation readiness scorecard, an SOP builder, an invoice generator, a RACI matrix generator, an out-of-office email generator and a technology stack audit worksheet.",
   alternates: { canonical: "/tools" },
 };
 
@@ -20,6 +20,12 @@ const TOOLS = [
     title: "OpsGrit Bot",
     body: "A free assistant for operations and automation. Ask a question, get a clear answer from OpsGrit guides and a link to read more.",
     tag: "Assistant",
+  },
+  {
+    href: "/tools/agent-cost-calculator",
+    title: "AI agent cost calculator",
+    body: "Compare per-action, per-conversation, credit and outcome pricing on your own job, and see the cost per finished task.",
+    tag: "New",
   },
   {
     href: "/tools/roi-calculator",
@@ -71,7 +77,7 @@ export default function ToolsPage() {
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-700">Free tools</p>
       <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-ink-900 sm:text-5xl">Tools you can use today</h1>
       <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-600">
-        No signup, no email gate. The calculator, builders, generators and audit worksheet run in your browser and nothing you type
+        No signup, no email gate. The calculators, builders, generators and audit worksheet run in your browser and nothing you type
         is stored on a server. OpsGrit Bot has its own privacy note on its page.
       </p>
       <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">

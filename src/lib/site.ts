@@ -40,7 +40,7 @@ export const TOPIC_INTROS: Record<string, { headline: string; intro: string; too
     headline: "AI automation for operations, without the hype",
     intro:
       "Where AI agents, copilots and LLM workflows genuinely remove manual work in operations, and where they add risk. These guides focus on choosing the right level of autonomy, keeping a human in the loop where it matters and measuring results honestly.",
-    tools: [{ href: "/tools/roi-calculator", label: "Automation ROI calculator" }],
+    tools: [{ href: "/tools/agent-cost-calculator", label: "AI agent cost calculator" }, { href: "/tools/roi-calculator", label: "Automation ROI calculator" }],
   },
   "ops-stack": {
     headline: "The operations stack: tools, data and integrations",

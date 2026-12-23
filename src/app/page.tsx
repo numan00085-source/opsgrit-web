@@ -6,6 +6,7 @@ import NewsletterCard from "@/components/NewsletterCard";
 import HeroScene from "@/components/HeroScene";
 import SponsorAd from "@/components/SponsorAd";
 import { getSettings } from "@/lib/settings";
+import { upcomingForHome } from "@/lib/readiness";
 
 // "Run *grit*" style markup: the word between asterisks is shown in gold.
 function GoldTitle({ text }: { text: string }) {
@@ -39,6 +40,7 @@ const PILLARS = [
 
 export default function HomePage() {
   const home = getSettings().home;
+  const upcoming = upcomingForHome();
   const all = getAllPostMeta();
   const picked = home.featuredSlugs.map((s) => all.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const featured = picked.length ? picked.slice(0, 3) : getFeaturedPosts(3);
@@ -88,6 +90,31 @@ export default function HomePage() {
         )}
       </section>
 
+      {upcoming.length > 0 && (
+      <section className="container-page pb-20" aria-labelledby="y27-heading">
+        <div className="grid gap-8 rounded-3xl bg-night-950 p-7 text-white sm:p-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold-300">2027 readiness</p>
+            <h2 id="y27-heading" className="mt-2 text-3xl font-extrabold tracking-tight">What changes in January, and what to do first</h2>
+            <p className="mt-4 leading-relaxed text-slate-300">
+              New AI rules, payroll limits, 1099 filing and carrier rates all move within weeks of each other. We put the dates in one place, with a guide for each.
+            </p>
+            <Link href="/2027-readiness" className="btn-primary mt-6 !px-6 !py-3">See the full calendar</Link>
+          </div>
+          <ul className="divide-y divide-white/10">
+            {upcoming.map((d) => (
+              <li key={d.what}>
+                <Link href={d.href} className="group grid gap-1 py-4 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-4">
+                  <span className="font-bold text-gold-300">{d.date}</span>
+                  <span className="leading-snug text-slate-100 group-hover:underline group-hover:underline-offset-4">{d.what}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+      )}
+
       {latest.length > 0 && (
         <section className="container-page pb-20" aria-labelledby="latest-heading">
           <div className="flex items-end justify-between gap-4">
@@ -130,10 +157,10 @@ export default function HomePage() {
         <div className="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {[
             { href: "/tools/ops-bot", t: "OpsGrit Bot", d: "A free assistant that answers operations and automation questions from our guides." },
+            { href: "/tools/agent-cost-calculator", t: "AI agent cost calculator", d: "Compare action, conversation, credit and outcome pricing per finished task." },
             { href: "/tools/roi-calculator", t: "Automation ROI calculator", d: "Hours saved, payback and first-year ROI from your own numbers." },
             { href: "/tools/readiness-scorecard", t: "Automation readiness scorecard", d: "Ten questions. See if a process is ready to automate and what to fix first." },
             { href: "/tools/sop-builder", t: "SOP builder", d: "Answer a few prompts, get a structured procedure to copy or download." },
-            { href: "/tools/stack-audit", t: "Tech stack audit worksheet", d: "Inventory your tools, see total cost and what to merge or retire." },
             { href: "/tools", t: "All free tools", d: "RACI matrix, invoice and out-of-office generators, the cutover simulator and more." },
           ].map((x) => (
             <Link key={x.href} href={x.href} className="card group p-6">
